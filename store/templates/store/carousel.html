@@ -1,0 +1,66 @@
+{% load static %}
+<!--   ============================================================
+     CAROUSEL (Diaporama)
+     ============================================================   -->
+
+<section class="carousel-section">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+
+    {% if carousel_products %}
+
+      <!-- Indicateurs — un point par slide, généré automatiquement -->
+      <div class="carousel-indicators">
+        {% for product in carousel_products %}
+          <button type="button"
+              data-bs-target="#heroCarousel"
+              data-bs-slide-to="{{ forloop.counter0 }}"
+              {% if forloop.first %}class="active" aria-current="true"{% endif %}
+              aria-label="Slide {{ forloop.counter }}"></button>
+        {% endfor %}
+      </div>
+
+      <div class="carousel-inner">
+        {% for product in carousel_products %}
+          <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <div class="hero-slide">
+
+              {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="d-block w-100 hero-img" />
+              {% else %}
+                <img src="{% static 'store/images/default_product.jpg' %}" alt="Home-dresse" class="d-block w-100 hero-img" />
+              {% endif %}
+
+              <div class="hero-overlay"></div>
+              <div class="container h-100">
+                <div class="row h-100 align-items-center justify-content-center text-center">
+                  <div class="col-lg-8">
+                    <a href="{% url 'store:shop' %}?gender={{ product.category.gender }}" class="btn btn-info">Explore</a>
+                    <div class="hero-content">
+                      <h1 class="hero-title">{{ product.name }}</h1>
+                      <p class="hero-subtitle">{{ product.description|truncatewords:15 }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Flèches de navigation -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-arrow"><i class="fas fa-chevron-left"></i></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-arrow"><i class="fas fa-chevron-right"></i></span>
+      </button>
+
+    {% else %}
+      <p class="text-center py-5">No products available for now.</p>
+    {% endif %}
+
+  </div>
+</section>
+
+

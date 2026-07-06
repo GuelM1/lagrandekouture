@@ -1,0 +1,233 @@
+<!--        
+===============================================================
+FICHIER : store/templates/store/home.html
+RÔLE : La page d'accueil de Grand Kouture
+===============================================================
+        -->
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}
+  Home - La Grande kouture
+{% endblock %}
+
+
+{% block content %}
+{% include "store/carousel.html" %}
+  <!-- ============================================================
+     CATÉGORIES RAPIDES — 3 blocs cliquables (Women / Men / Unisex)
+     ============================================================         -->
+  <section class="quick-categories py-5">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <a href="{% url 'store:shop' %}?gender=women" class="category-card women-card">
+            <div class="category-overlay"></div>
+            <div class="category-content">
+              <i class="fas fa-female category-icon"></i>
+              <h3 class="category-name">Women</h3>
+              <span class="category-link">Shop Now <i class="fas fa-arrow-right ms-1"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <a href="{% url 'store:shop' %}?gender=men" class="category-card men-card">
+            <div class="category-overlay"></div>
+            <div class="category-content">
+              <i class="fas fa-male category-icon"></i>
+              <h3 class="category-name">Men</h3>
+              <span class="category-link">Shop Now <i class="fas fa-arrow-right ms-1"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <a href="{% url 'store:shop' %}?gender=unisex" class="category-card unisex-card">
+            <div class="category-overlay"></div>
+            <div class="category-content">
+              <i class="fas fa-infinity category-icon"></i>
+              <h3 class="category-name">Unisex</h3>
+              <span class="category-link">Shop Now <i class="fas fa-arrow-right ms-1"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--         ============================================================
+     SECTION FEMMES — Les habits pour femmes
+     ============================================================         -->
+  <section class="products-section women-section py-5" id="women">
+    <div class="container">
+      <div class="section-header text-center mb-5" data-aos="fade-up">
+        <div class="section-badge">
+          <i class="fas fa-female me-2"></i>Women's Collection
+        </div>
+        <h2 class="section-title">Elegant. Feminine. <em>Timeless.</em></h2>
+        <div class="section-divider">
+          <span class="divider-line"></span>
+          <i class="fas fa-star divider-icon"></i>
+          <span class="divider-line"></span>
+        </div>
+        <p class="section-subtitle">Discover our curated selection of women's fashion — from everyday essentials to showstopping pieces for every occasion.</p>
+      </div>
+
+      <div class="row g-4">
+        {% for product in women_products %}
+          
+          <div class="col-lg-4 col-md-6">
+            {% include 'store/partials/product_card.html' %}
+          </div> 
+        {% empty %}
+          <div class="col-12 text-center py-5">
+            <div class="empty-section">
+              <i class="fas fa-tshirt empty-icon"></i>
+              <h4>Women's collection coming soon</h4>
+              <p>Our team is carefully curating the finest pieces for you.</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="text-center mt-5" data-aos="fade-up">
+        <a href="{% url 'store:shop' %}?gender=women" class="btn btn-gk-outline btn-lg">
+          <i class="fas fa-female me-2"></i> View All Women's
+          <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+  <!--  ============================================================
+     BANNIÈRE INTERMÉDIAIRE
+     ============================================================         -->
+  <section class="promo-banner">
+    <div class="container">
+      <div class="banner-content" data-aos="zoom-in">
+        <div class="banner-text">
+          <i class="fas fa-crown banner-icon"></i>
+          <h3 class="banner-title">Summer Sale is Live!</h3>
+          <p class="banner-subtitle">Up to 50% off selected items — Limited time offer</p>
+        </div>
+        <a href="{% url 'store:shop' %}" class="btn btn-banner"><i class="fas fa-tag me-2"></i> Shop the Sale</a>
+      </div>
+    </div>
+  </section>
+
+  <!--         ============================================================
+     SECTION HOMMES
+     ============================================================         -->
+  <section class="products-section py-5 bg-light" id="men">
+    <div class="container">
+      <div class="section-header text-center mb-4">
+        <h2 class="section-title">Men's Collection</h2>
+        <p class="section-subtitle">Sharp styles for the modern man</p>
+      </div>
+
+      <div class="row g-4">
+        {% for product in men_products %}
+          <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:'0' }}00">
+            {% include 'store/partials/product_card.html' %}
+          </div>
+        {% empty %}
+          <div class="col-12 text-center py-5">
+            <div class="empty-section">
+              <i class="fas fa-tshirt empty-icon"></i>
+              <h4>Men's collection coming soon</h4>
+              <p>Our team is carefully curating the finest pieces for you.</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="{% url 'store:shop' %}?gender=men" class="btn btn-gk-outline btn-lg">
+          <i class="fas fa-male me-2"></i> View All Men's
+          <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!--         ============================================================
+     SECTION UNISEX
+     ============================================================         -->
+  <section class="products-section py-5" id="unisex">
+    <div class="container">
+      <div class="section-header text-center mb-4">
+        <h2 class="section-title">Unisex Collection</h2>
+        <p class="section-subtitle">Fashion without limits</p>
+      </div>
+
+      <div class="row g-4">
+        {% for product in unisex_products %}
+          <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:'0' }}00">
+            {% include 'store/partials/product_card.html' %}
+          </div>
+        {% empty %}
+          <div class="col-12 text-center py-5">
+            <div class="empty-section">
+              <i class="fas fa-tshirt empty-icon"></i>
+              <h4>Unisex collection coming soon</h4>
+              <p>Our team is carefully curating the finest pieces for you.</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="{% url 'store:shop' %}?gender=unisex" class="btn btn-gk-outline btn-lg">
+          <i class="fas fa-infinity me-2"></i> View All Unisex
+          <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!--         ============================================================
+     SECTION VALEURS
+     ============================================================         -->
+  <section class="values-section py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="value-card text-center">
+            <div class="value-icon-wrap">
+              <i class="fas fa-shipping-fast value-icon"></i>
+            </div>
+            <h6 class="value-title">Free Shipping</h6>
+            <p class="value-text">On all orders over $100</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="value-card text-center">
+            <div class="value-icon-wrap">
+              <i class="fas fa-undo value-icon"></i>
+            </div>
+            <h6 class="value-title">Easy Returns</h6>
+            <p class="value-text">30-day return policy</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="value-card text-center">
+            <div class="value-icon-wrap">
+              <i class="fas fa-lock value-icon"></i>
+            </div>
+            <h6 class="value-title">Secure Payment</h6>
+            <p class="value-text">100% secure transactions</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="value-card text-center">
+            <div class="value-icon-wrap">
+              <i class="fas fa-headset value-icon"></i>
+            </div>
+            <h6 class="value-title">24/7 Support</h6>
+            <p class="value-text">We're always here for you</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

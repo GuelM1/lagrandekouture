@@ -1,0 +1,139 @@
+<!--
+===============================================================
+FICHIER : store/templates/store/product_detail.html
+RÔLE : Affiche les étails chaque produit que l'utilisateur sélectionne pour voir en détaul
+===============================================================
+-->
+{% extends 'store/base.html' %}
+{% load static %}
+{% load store_extras %}
+
+{% block title %}{{ products.0.name }} Product details - Grande Kouture{% endblock %}
+
+{% block content %}
+<section class="product-detail-section py-5">
+  <div class="container">
+
+    {% if products|length > 1 %}
+      <div class="alert alert-warning mb-4">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        Multiple products share this address. Showing all {{ products|length }} matches.
+      </div>
+    {% endif %}
+
+    {% for product in products %}
+    <div class="row g-5 {% if not forloop.last %}mb-5 pb-5 border-bottom{% endif %}">
+
+      <!-- Colonne image -->
+      <div class="col-lg-6">
+        <div class="product-detail-image" style="border-radius: 12px; overflow: hidden; height: 500px;">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-100 h-100" style="object-fit: cover;" />
+          {% else %}
+            <img src="{% static 'store/img/default-product.jpg' %}" alt="{{ product.name }}" class="w-100 h-100" style="object-fit: cover;" />
+          {% endif %}
+        </div>
+
+        {% if product.image2 %}
+          <div class="mt-3" style="height: 150px; border-radius: 8px; overflow: hidden;">
+            <img src="{{ product.image2.url }}" alt="{{ product.name }} - vue 2" class="w-100 h-100" style="object-fit: cover;" />
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Colonne infos produit -->
+      <div class="col-lg-6">
+        {% if product.category %}
+          <p class="text-muted mb-1">{{ product.category.name }}</p>
+        {% endif %}
+
+        <h1 class="mb-3">{{ product.name }}</h1>
+
+        <div class="mb-3">
+          <span class="fs-3 fw-bold">${{ product.price }}</span>
+          {% if product.old_price %}
+            <span class="fs-5 text-muted text-decoration-line-through ms-2">${{ product.old_price }}</span>
+            <span class="badge bg-danger ms-2">-{{ product.discount_percent }}%</span>
+          {% endif %}
+        </div>
+
+        {% if product.is_new %}
+          <span class="badge bg-success mb-3">New</span>
+        {% endif %}
+
+        <p class="text-muted">{{ product.description }}</p>
+
+        <!-- Sélection de la taille -->
+        {% if product.sizes %}
+          <div class="mb-4">
+            <label class="fw-bold mb-2 d-block">Size :</label>
+            <div class="size-selector d-flex gap-2">
+              {% for size in product.sizes|split %}
+                <button type="button" class="btn btn-outline-dark size-option" data-size="{{ size }}">
+                  {{ size }}
+                </button>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- Statut du stock -->
+        {% if product.in_stock %}
+          <p class="text-success mb-4"><i class="fas fa-check-circle me-1"></i>Available</p>
+        {% else %}
+          <p class="text-danger mb-4"><i class="fas fa-times-circle me-1"></i> Sold out</p>
+        {% endif %}
+
+        <!-- Boutons d'action -->
+        <div class="d-flex gap-3">
+          <button type="button"
+                  class="btn btn-success btn-lg flex-fill add-to-cart-btn"
+                  data-product-id="{{ product.id }}"
+                  data-add-url="{% url 'cart:add_to_cart' product.id %}"
+                  {% if not product.in_stock %}disabled{% endif %}>
+            <i class="fas fa-shopping-cart me-2"></i> Add to bag
+          </button>
+
+          {% if user.is_authenticated %}
+            <a href="{% url 'cart:view_cart' %}" class="btn btn-dark btn-lg flex-fill">
+              <i class="fas fa-bolt me-2"></i> Buy now
+            </a>
+          {% else %}
+            <a href="/login/?next={{ request.path }}" class="btn btn-dark btn-lg flex-fill">
+              <i class="fas fa-lock me-2"></i> Sign in to buy
+            </a>
+          {% endif %}
+
+          <button type="button" class="btn btn-outline-secondary btn-lg flex-fill" onclick="window.history.back()">
+            <i class="fas fa-arrow-left me-2"></i> Back
+          </button>
+        </div>
+
+        {% if not user.is_authenticated %}
+          <p class="text-muted small mt-3">
+            <i class="fas fa-info-circle me-1"></i>
+            You must be logged in to add this product to your bag or buy it.
+          </p>
+        {% endif %}
+      </div>
+
+    </div>
+    {% endfor %}
+
+    <!-- Produits similaires -->
+    {% if related_products %}
+      <div class="mt-5">
+        <h3 class="mb-4">You may also like</h3>
+        <div class="row g-4">
+          {% for related in related_products %}
+            <div class="col-lg-3 col-md-6">
+              {% include 'store/partials/product_card.html' with product=related %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

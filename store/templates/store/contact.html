@@ -1,0 +1,95 @@
+<!--
+===============================================================
+FICHIER : store/templates/store/contact.html
+RÔLE : Formulaire de finalisation de contact
+       - Formulaire des informations + messages de l'utilisateur (gauche)
+       - Contact de la boutique La grande Kouture (droite)
+===============================================================
+-->
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %} Contact - La Grande Kouture {% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-badge">
+        <i class="fas fa-envelope me-2"></i>Let's Stay in Touch
+      </div>
+      <h1 class="section-title">Contact <em>Us</em></h1>
+      <div class="section-divider">
+        <span class="divider-line"></span>
+        <i class="fas fa-star divider-icon"></i>
+        <span class="divider-line"></span>
+      </div>
+      <p class="section-subtitle">Have a question or suggestion? We'd love to hear from you.</p>
+    </div>
+
+    <div class="row g-5">
+
+      <!-- Contact Form -->
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="card shadow-sm p-4">
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+
+          <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Full Name</label>
+              <input type="text" name="name" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Email Address</label>
+              <input type="email" name="email" class="form-control" required />
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-bold">Message</label>
+              <textarea name="message" class="form-control" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-lg w-100">
+              <i class="fas fa-paper-plane me-2"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="card shadow-sm p-4 mb-4">
+          <h5 class="mb-3">
+            <i class="fas fa-map-marker-alt me-2" style="color: var(--gold);"></i>Address
+          </h5>
+          <p class="text-muted mb-0">Goma, DR Congo</p>
+        </div>
+
+        <div class="card shadow-sm p-4 mb-4">
+          <h5 class="mb-3">
+            <i class="fas fa-phone me-2" style="color: var(--gold);"></i>Phone
+          </h5>
+          <p class="text-muted mb-0">+243 995 234 620</p>
+        </div>
+
+        <div class="card shadow-sm p-4">
+          <h5 class="mb-3">
+            <i class="fas fa-envelope me-2" style="color: var(--gold);"></i>Email
+          </h5>
+          <p class="text-muted mb-0">LaGrandeKouture@gmail.com</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Payment - La Grand Kouture {% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+
+        <div class="card shadow-sm p-4">
+          <h4 class="mb-2"><i class="fas fa-lock me-2"></i>Safety paiement</h4>
+          <p class="text-muted mb-4">Order #{{ order.id }} — Total to pay : 
+            <strong style="color: var(--gold);">${{ order.total_price }}</strong>
+          </p>
+
+          <form method="post">
+            {% csrf_token %}
+
+            <label class="form-label fw-bold mb-3">Select your payment method</label>
+
+            <div class="payment-options mb-4">
+              {% comment %} <div class="form-check border rounded p-3 mb-2">
+                <input class="form-check-input" type="radio" name="method" value="card" id="methodCard" checked>
+                <label class="form-check-label w-100" for="methodCard">
+                  <i class="fas fa-credit-card me-2"></i> Carte bancaire
+                </label>
+              </div> {% endcomment %}
+
+              <div class="form-check border rounded p-3 mb-2">
+                <input class="form-check-input" type="radio" name="method" value="mobile_money" id="methodMobile">
+                <label class="form-check-label w-100" for="methodMobile">
+                  <i class="fas fa-mobile-alt me-2"></i> Mobile Money
+                  <p>+250 </p>
+                </label>
+              </div>
+
+              <div class="form-check border rounded p-3">
+                <input class="form-check-input" type="radio" name="method" value="cash_on_delivery" id="methodCash">
+                <label class="form-check-label w-100" for="methodCash">
+                  <i class="fas fa-money-bill-wave me-2"></i> Delivered paiement
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-lg w-100">
+              <i class="fas fa-check-circle me-2"></i> Confirm your payment
+            </button>
+          </form>
+
+          <p class="text-muted small text-center mt-3 mb-0">
+            <i class="fas fa-shield-alt me-1"></i> Vos informations sont protégées et sécurisées.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

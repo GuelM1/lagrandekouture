@@ -1,0 +1,90 @@
+{% load static %}
+<!--     ============================================================
+         FOOTER — Pied de page commun à toutes les pages
+         ============================================================     -->
+<footer class="gk-footer">
+  <div class="container">
+    <div class="row g-4 footer-top">
+      <!-- Colonne 1 : À propos de la marque -->
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand mb-3">
+          <span class="footer-logo-gk">GK</span>
+          <span class="footer-logo-text">GRANDE KOUTURE</span>
+        </div>
+        <p class="footer-about">Elevating your style with timeless elegance. Grand Koture offers premium fashion for women, men, and the modern spirit that defies labels.</p>
+        <!-- Réseaux sociaux -->
+        <div class="social-links mt-3">
+          <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <!-- Colonne 2 : Navigation rapide -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="footer-title">Shop</h6>
+        <ul class="footer-links">
+          <li>
+            <a href="{% url 'store:shop' %}?gender=women"><i class="fas fa-chevron-right me-1"></i>Women</a>
+          </li>
+          <li>
+            <a href="{% url 'store:shop' %}?gender=men"><i class="fas fa-chevron-right me-1"></i>Men</a>
+          </li>
+          <li>
+            <a href="{% url 'store:shop' %}?gender=unisex"><i class="fas fa-chevron-right me-1"></i>Unisex</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Colonne 3 : Informations -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="footer-title">Info</h6>
+        <ul class="footer-links">
+          <li>
+            <a href="{% url 'store:about_us' %}"><i class="fas fa-chevron-right me-1"></i>About Us</a>
+          </li>
+          <li>
+            <a href="{% url 'store:contact' %}"><i class="fas fa-chevron-right me-1"></i>Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Ligne de séparation -->
+    <div class="footer-divider"></div>
+
+    <!-- Bas du footer : copyright -->
+    <div class="footer-bottom">
+      <div class="row align-items-center">
+        <div class="col-12 text-center">
+          <p class="copyright mb-0">
+            &copy; 2026 <strong>Grand Kouture</strong>. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bouton retour en haut de page -->
+<button class="back-to-top" id="backToTop" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- ===== SCRIPTS JAVASCRIPT ===== -->
+
+<!-- Bootstrap JS (pour le menu hamburger, dropdowns, etc.) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS — Animations au défilement -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<!-- JavaScript personnalisé -->
+<script src="{% static 'store/js/main.js' %}"></script>
+<script src="{% static 'cart/js/cart.js' %}"></script>
+
+<!-- Bloc pour ajouter des scripts spécifiques à certaines pages -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+{% block extra_js %}
+
+{% endblock %}

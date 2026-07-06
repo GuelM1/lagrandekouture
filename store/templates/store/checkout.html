@@ -1,0 +1,359 @@
+<!--
+===============================================================
+FICHIER : store/templates/store/checkout.html
+RÔLE : Formulaire de finalisation de commande
+       - Formulaire d'adresse de livraison (gauche)
+       - Résumé de la commande + paiement simulé (droite)
+===============================================================
+-->
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Checkout — La Grande Koture{% endblock %}
+
+{% block extra_css %}
+<style>
+.checkout-hero { background: var(--dark-green); padding: 40px 0; text-align: center; border-bottom: 1px solid rgba(201,168,76,.2); }
+.checkout-hero-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; color: var(--white); }
+
+/* ── STEPS INDICATEUR ── */
+.checkout-steps { display: flex; align-items: center; justify-content: center; gap: 0; margin: 30px 0; }
+.step { display: flex; align-items: center; gap: 10px; }
+.step-num {
+    width: 32px; height: 32px;
+    background: var(--dark-green); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Josefin Sans', sans-serif; font-size: 11px; font-weight: 600;
+}
+.step-num.active { background: var(--gold); color: var(--dark-green); }
+.step-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+.step-label.active { color: var(--dark-green); }
+.step-line { width: 60px; height: 1px; background: rgba(13,40,24,.2); margin: 0 10px; }
+
+/* ── FORMULAIRE ── */
+.checkout-section-title {
+    font-family: 'Josefin Sans', sans-serif; font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(201,168,76,.2);
+}
+.form-group-gk { margin-bottom: 20px; }
+.form-label-gk {
+    display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--dark-green); margin-bottom: 8px;
+}
+.form-input-gk {
+    width: 100%; border: 1px solid rgba(13,40,24,.2); background: var(--white);
+    padding: 12px 16px; font-family: 'Josefin Sans', sans-serif;
+    font-size: 12px; color: var(--dark-green); outline: none; transition: border-color .25s;
+}
+.form-input-gk:focus { border-color: var(--gold); }
+.form-input-gk::placeholder { color: rgba(13,40,24,.3); font-size: 11px; }
+
+/* ── SECTION PAIEMENT SIMULÉ ── */
+.payment-section {
+    background: var(--white); border: 1px solid rgba(13,40,24,.08); padding: 24px; margin-top: 24px;
+}
+.payment-method {
+    display: flex; align-items: center; gap: 12px; padding: 14px;
+    border: 2px solid var(--gold); background: rgba(201,168,76,.05);
+    margin-bottom: 12px;
+}
+.payment-method-other {
+    display: flex; align-items: center; gap: 12px; padding: 14px;
+    border: 1px solid rgba(13,40,24,.15); background: transparent;
+    margin-bottom: 12px; cursor: pointer; transition: border-color .25s;
+}
+.payment-method-other:hover { border-color: rgba(201,168,76,.5); }
+.payment-method label { font-size: 12px; letter-spacing: 1px; color: var(--dark-green); cursor: pointer; }
+.simulated-badge {
+    background: rgba(45,122,61,.1); color: #2d7a3d;
+    font-size: 9px; letter-spacing: 1px; padding: 3px 10px; border-radius: 0;
+    display: inline-block; margin-left: auto;
+}
+/* Faux champs carte */
+.fake-card-fields { background: rgba(13,40,24,.03); padding: 16px; margin-top: 12px; }
+.fake-card-input {
+    width: 100%; border: 1px solid rgba(13,40,24,.15); background: white;
+    padding: 10px 14px; font-size: 12px; font-family: 'Josefin Sans', sans-serif;
+    color: var(--dark-green); outline: none; margin-bottom: 10px;
+}
+.fake-card-input:focus { border-color: var(--gold); }
+
+/* ── RÉSUMÉ COMMANDE ── */
+.checkout-summary { background: var(--white); border: 1px solid rgba(13,40,24,.08); padding: 28px; position: sticky; top: 90px; }
+.checkout-summary-title {
+    font-family: 'Josefin Sans', sans-serif; font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(201,168,76,.2);
+}
+.summary-item { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.summary-item-img {
+    width: 60px; height: 75px; flex-shrink: 0;
+    background: linear-gradient(135deg, #e8dcc8, #c4b49a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--dark-green); opacity: .5; overflow: hidden;
+}
+.summary-item-img img { width: 100%; height: 100%; object-fit: cover; }
+.summary-item-name { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; color: var(--dark-green); }
+.summary-item-meta { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
+.summary-item-price { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--dark-green); font-weight: 600; margin-left: auto; }
+
+.checkout-totals { border-top: 1px solid rgba(13,40,24,.08); padding-top: 16px; margin-top: 8px; }
+.total-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 12px; }
+.total-row .label { color: var(--text-muted); letter-spacing: .5px; }
+.total-row .val { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--dark-green); }
+.total-final-row { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(13,40,24,.08); padding-top: 14px; margin-top: 6px; }
+.total-final-label { font-family: 'Josefin Sans', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; }
+.total-final-val { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--dark-green); }
+
+.btn-place-order {
+    width: 100%; background: var(--gold); color: var(--dark-green);
+    border: 2px solid var(--gold);
+    font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; padding: 17px; cursor: pointer;
+    transition: all .35s; margin-top: 20px; font-weight: 700;
+}
+.btn-place-order:hover { background: var(--dark-green); color: var(--gold); border-color: var(--dark-green); }
+.order-note { font-size: 10px; letter-spacing: .5px; color: var(--text-muted); text-align: center; margin-top: 10px; line-height: 1.6; }
+
+@media (max-width: 768px) {
+    .checkout-steps .step-label { display: none; }
+    .step-line { width: 30px; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="checkout-hero">
+    <h1 class="checkout-hero-title">Check<em>out</em></h1>
+</div>
+
+<div class="container py-4">
+
+    <!-- Indicateur d'étapes -->
+    <div class="checkout-steps">
+        <div class="step">
+            <div class="step-num"><i class="fas fa-shopping-bag" style="font-size:12px"></i></div>
+            <span class="step-label">Cart</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+            <div class="step-num active">2</div>
+            <span class="step-label active">Checkout</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <span class="step-label">Confirmation</span>
+        </div>
+    </div>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert border-0 rounded-0 mb-4"
+         style="background:#f8d7da;color:#721c24;font-family:'Josefin Sans',sans-serif;font-size:12px;letter-spacing:1px;">
+        <i class="fas fa-exclamation-circle me-2"></i>{{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'store:checkout' %}">
+        {% csrf_token %}
+
+        <div class="row g-4">
+
+            <!-- ══════════════════════════════════
+                 FORMULAIRE DE LIVRAISON (gauche)
+                 ══════════════════════════════════ -->
+            <div class="col-lg-7">
+
+                <!-- Informations personnelles -->
+                <div class="checkout-section-title"><i class="fas fa-user me-2"></i>Personal Information</div>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="form-group-gk">
+                            <label class="form-label-gk">Full Name *</label>
+                            <input type="text" name="full_name" class="form-input-gk"
+                                   placeholder="Jean Dupont" required
+                                   value="{{ request.user.get_full_name }}">
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group-gk">
+                            <label class="form-label-gk">Email *</label>
+                            <input type="email" name="email" class="form-input-gk"
+                                   placeholder="email@example.com" required value="{{ email }}">
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group-gk">
+                            <label class="form-label-gk">Phone *</label>
+                            <input type="tel" name="phone" class="form-input-gk"
+                                   placeholder="+250 700 000 000" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Adresse de livraison -->
+                <div class="checkout-section-title mt-4"><i class="fas fa-map-marker-alt me-2"></i>Shipping Address</div>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="form-group-gk">
+                            <label class="form-label-gk">Address *</label>
+                            <input type="text" name="address" class="form-input-gk"
+                                   placeholder="Street address, apartment..." required>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group-gk">
+                            <label class="form-label-gk">City *</label>
+                            <input type="text" name="city" class="form-input-gk"
+                                   placeholder="Kigali" required>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group-gk">
+                            <label class="form-label-gk">Country *</label>
+                            <input type="text" name="country" class="form-input-gk"
+                                   placeholder="Rwanda" required>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group-gk">
+                            <label class="form-label-gk">Postal Code</label>
+                            <input type="text" name="postal_code" class="form-input-gk" placeholder="00000">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="form-group-gk mt-3">
+                    <label class="form-label-gk">Order Notes (Optional)</label>
+                    <textarea name="notes" class="form-input-gk" rows="3"
+                              placeholder="Special instructions for your order..."></textarea>
+                </div>
+
+                <!-- ══════════════════════
+                     PAIEMENT SIMULÉ
+                     ══════════════════════ -->
+                <div class="payment-section">
+                    <div class="checkout-section-title"><i class="fas fa-credit-card me-2"></i>Payment Method</div>
+
+                    <!-- Option sélectionnée (simulée) -->
+                    <div class="payment-method">
+                        <input type="radio" name="payment" value="card" id="payCard" checked style="accent-color:var(--gold)">
+                        <label for="payCard" style="display:flex;align-items:center;gap:10px;flex:1;cursor:pointer">
+                            <i class="fas fa-credit-card" style="color:var(--gold)"></i>
+                            Credit / Debit Card
+                        </label>
+                        <span class="simulated-badge"><i class="fas fa-check me-1"></i>Simulated</span>
+                    </div>
+
+                    <div class="payment-method-other">
+                        <input type="radio" name="payment" value="momo" id="payMomo" style="accent-color:var(--gold)">
+                        <label for="payMomo" style="display:flex;align-items:center;gap:10px;flex:1;cursor:pointer">
+                            <i class="fas fa-mobile-alt" style="color:var(--gold)"></i>
+                            Mobile Money (MTN / Airtel)
+                        </label>
+                        <span class="simulated-badge"><i class="fas fa-check me-1"></i>Simulated</span>
+                    </div>
+
+                    <!-- Faux champs carte bancaire (juste visuels, non validés) -->
+                    <div class="fake-card-fields">
+                        <input type="text" class="fake-card-input" placeholder="Card Number  •••• •••• •••• 4242"
+                               maxlength="19" oninput="formatCard(this)">
+                        <div style="display:flex;gap:10px">
+                            <input type="text" class="fake-card-input" placeholder="MM / YY" maxlength="5" style="flex:1">
+                            <input type="text" class="fake-card-input" placeholder="CVV" maxlength="3" style="flex:1">
+                        </div>
+                        <p style="font-size:10px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin:0">
+                            <i class="fas fa-info-circle me-1" style="color:var(--gold)"></i>
+                            This is a demo — no real payment is processed
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ══════════════════════════════════
+                 RÉSUMÉ DE LA COMMANDE (droite)
+                 ══════════════════════════════════ -->
+            <div class="col-lg-5">
+                <div class="checkout-summary">
+                    <div class="checkout-summary-title"><i class="fas fa-receipt me-2"></i>Your Order</div>
+
+                    <!-- Articles -->
+                    {% for item in cart.items.all %}
+                    <div class="summary-item">
+                        <div class="summary-item-img">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" alt="">
+                            {% else %}
+                                <i class="fas fa-tshirt"></i>
+                            {% endif %}
+                        </div>
+                        <div style="flex:1">
+                            <div class="summary-item-name">{{ item.product.name }}</div>
+                            <div class="summary-item-meta">
+                                Qty: {{ item.quantity }}
+                                {% if item.size %} · Size: {{ item.size }}{% endif %}
+                            </div>
+                        </div>
+                        <span class="summary-item-price">${{ item.subtotal }}</span>
+                    </div>
+                    {% endfor %}
+
+                    <!-- Totaux -->
+                    <div class="checkout-totals">
+                        <div class="total-row">
+                            <span class="label">Subtotal</span>
+                            <span class="val">${{ cart.total_price }}</span>
+                        </div>
+                        <div class="total-row">
+                            <span class="label">Shipping</span>
+                            <span class="val" style="color:#2d7a3d">
+                                {% if cart.total_price >= 100 %}Free{% else %}$9.99{% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="total-final-row">
+                        <span class="total-final-label">Total</span>
+                        <span class="total-final-val">${{ cart.total_price }}</span>
+                    </div>
+
+                    <!-- Bouton final -->
+                    <button type="submit" class="btn-place-order">
+                        <i class="fas fa-check-circle me-2"></i> Place Order
+                    </button>
+                    <p class="order-note">
+                        <i class="fas fa-lock me-1"></i>
+                        Your order is secured. By placing this order you agree to our Terms of Service.
+                    </p>
+
+                    <!-- Badges -->
+                    <div class="security-badges mt-3" style="justify-content:center;display:flex;gap:16px;flex-wrap:wrap">
+                        <span style="font-size:10px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">
+                            <i class="fas fa-shield-alt me-1" style="color:var(--gold)"></i> Secure
+                        </span>
+                        <span style="font-size:10px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">
+                            <i class="fas fa-undo me-1" style="color:var(--gold)"></i> 30-day returns
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Formater le numéro de carte : ajoute des espaces tous les 4 chiffres
+function formatCard(input) {
+    let value = input.value.replace(/\D/g, '').substring(0, 16);
+    input.value = value.replace(/(.{4})/g, '$1 ').trim();
+}
+</script>
+{% endblock %}

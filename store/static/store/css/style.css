@@ -1,0 +1,1121 @@
+/*
+===============================================================
+FICHIER : store/static/store/css/style.css
+RÔLE : Tout le style visuel du site Grand Koture
+       - Vert foncé (#1a3a2a) = couleur principale
+       - Or (#c9a84c) = couleur accent
+       - Beige/Sable (#e8dcc8) = couleur secondaire
+===============================================================
+*/
+
+/* ===== VARIABLES CSS (les couleurs du site) =====
+   On les définit ici pour les utiliser partout facilement.
+   C'est comme une palette de peinture centralisée !
+*/
+:root {
+    --dark-green: #0d2818;      /* Vert très foncé (fond navbar/footer) */
+    --medium-green: #1a3a2a;    /* Vert moyen */
+    --light-green: #2d5a3d;     /* Vert plus clair */
+    --gold: #c9a84c;            /* Or principal */
+    --gold-light: #dfc17a;      /* Or plus clair */
+    --gold-dark: #a8883a;       /* Or plus foncé */
+    --beige: #e8dcc8;           /* Beige/sable */
+    --beige-dark: #c4b49a;      /* Beige foncé */
+    --body-bg: #f5f0e8;         /* Fond de page (beige très clair) */
+    --white: #ffffff;
+    --text-dark: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --shadow: rgba(13, 40, 24, 0.15);
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== STYLE DE BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Josefin Sans', sans-serif;
+    background-color: var(--body-bg);  /* Fond beige doux qui s'harmonise avec le vert */
+    color: var(--text-dark);
+    overflow-x: hidden;
+    letter-spacing: 0.02em;
+}
+
+/* ===== TYPOGRAPHIE ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+em {
+    color: var(--gold);
+    font-style: italic;
+}
+
+/* ===== BARRE DE DÉFILEMENT PERSONNALISÉE ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--body-bg); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ==============================================================
+   LOGO HEADER — Le grand logo GK au-dessus de la navbar
+   ============================================================== */
+.logo-header {
+    background: #062C1B;
+    text-align: center;
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+
+.logos_gk{
+    width: 15rem;
+    height: 10rem;
+}
+
+/* ==============================================================
+   NAVBAR — Barre de navigation principale
+   ============================================================== */
+.gk-navbar {
+    background: var(--dark-green) !important;
+    border-top: 1px solid rgba(201, 168, 76, 0.15);
+    border-bottom: 2px solid var(--gold);
+    padding: 0;
+    z-index: 1000;
+}
+
+.gk-navbar .container {
+    padding: 0 20px;
+}
+
+/* Logo compact "GK" dans la navbar */
+.gk-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--gold) !important;
+    letter-spacing: 2px;
+    padding: 12px 0;
+}
+
+/* Liens de navigation */
+.gk-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 20px 14px !important;
+    position: relative;
+    transition: var(--transition);
+}
+
+/* Animation soulignement au survol */
+.gk-navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: var(--transition);
+}
+
+.gk-navbar .nav-link:hover,
+.gk-navbar .nav-link.active {
+    color: var(--gold) !important;
+}
+
+.gk-navbar .nav-link:hover::after,
+.gk-navbar .nav-link.active::after {
+    width: 70%;
+}
+
+/* Menu déroulant (dropdown) */
+.gk-dropdown {
+    background: var(--dark-green);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: 0;
+    margin-top: 0 !important;
+    padding: 8px 0;
+    min-width: 180px;
+}
+
+.gk-dropdown .dropdown-item {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    transition: var(--transition);
+}
+
+.gk-dropdown .dropdown-item:hover {
+    background: rgba(201, 168, 76, 0.1);
+    color: var(--gold) !important;
+    padding-left: 28px;
+}
+
+/* Icônes dans la navbar (panier, cœur, recherche) */
+.nav-icon {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 16px;
+    transition: var(--transition);
+    text-decoration: none;
+    position: relative;
+}
+
+.nav-icon:hover {
+    color: var(--gold);
+}
+
+/* Badge rouge sur le panier (nombre d'articles) */
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--gold);
+    color: var(--dark-green);
+    font-size: 9px;
+    font-weight: 700;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Bouton "Mon Compte" */
+.btn-gk-outline {
+    border: 1px solid rgba(201, 168, 76, 0.6);
+    color: var(--gold) !important;
+    background: transparent;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 0;
+    transition: var(--transition);
+}
+
+.btn-gk-outline:hover {
+    background: var(--gold);
+    color: var(--dark-green) !important;
+    border-color: var(--gold);
+}
+
+/* ==============================================================
+   BOUTON PRINCIPAL (Or sur fond vert)
+   ============================================================== */
+.btn-gk {
+    background: var(--gold);
+    color: var(--dark-green);
+    border: none;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 0;
+    transition: var(--transition);
+}
+
+.btn-gk:hover {
+    background: var(--gold-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+/* ==============================================================
+   CAROUSEL HERO — Le diaporama d'images
+   ============================================================== */
+
+/* ===== Carousel : conteneur de chaque slide ===== */
+.carousel-section {
+  position: relative;
+}
+
+#heroCarousel {
+  width: 100%;
+}
+
+/* Le cadre de chaque slide : une hauteur FIXE pour toutes les images */
+.hero-slide {
+  position: relative;   
+  width: 100%;
+  height: 170vh;
+  overflow: hidden;
+}
+
+/* L'image : couche du BAS (z-index implicite = 0, car pas de z-index défini) */
+.hero-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;             /* Couche la plus basse, explicitement */
+}
+
+/* Le voile sombre : couche du MILIEU */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;             /* Au-dessus de l'image */
+}
+
+/* Le texte : couche du HAUT */
+.hero-slide .container {
+  position: relative;      /* ⚠️ OBLIGATOIRE aussi ici pour que le z-index s'applique */
+  z-index: 2;               /* Au-dessus de tout le reste */
+  height: 100%;
+}
+
+.hero-content {
+  color: #fff;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+/* ===== Flèches de navigation, repositionnées au-dessus de tout ===== */
+.carousel-control-prev,
+.carousel-control-next {
+  z-index: 4;
+  width: 5%;
+}
+
+.carousel-indicators {
+  z-index: 4;
+}
+
+/* Flèches de navigation du carousel (thème doré) */
+.carousel-arrow {
+  width: 50px;
+  height: 50px;
+  background: rgba(201, 168, 76, 0.2);
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 16px;
+  transition: var(--transition);
+}
+
+.carousel-arrow:hover {
+  background: var(--gold);
+  color: var(--dark-green);
+}
+
+/* Cacher l'icône Bootstrap par défaut des flèches */
+.carousel-control-prev-icon,
+.carousel-control-next-icon { display: none; }
+
+/* Indicateurs (points en bas du carousel) */
+.carousel-indicators button {
+  width: 30px !important;
+  height: 2px !important;
+  background-color: rgba(201, 168, 76, 0.5) !important;
+  border: none !important;
+}
+.carousel-indicators button.active {
+  background-color: var(--gold) !important;
+  width: 50px !important;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .hero-slide {
+    height: 350px;
+  }
+  .hero-title {
+    font-size: 1.8rem;
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* ==============================================================
+   CATÉGORIES RAPIDES — 3 blocs Women / Men / Unisex
+   ============================================================== */
+.quick-categories {
+    background: var(--dark-green);
+    padding: 40px 0;
+}
+
+/* Chaque carte de catégorie */
+.category-card {
+    display: block;
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    border: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+/* Fond coloré de chaque carte (à remplacer par tes photos) */
+.women-card  { background: linear-gradient(135deg, #4a2d3d, #7a4a5a); }
+.men-card    { background: linear-gradient(135deg, #1a2a4a, #2a3a5a); }
+.unisex-card { background: linear-gradient(135deg, #3a3a1a, #5a5a2a); }
+
+/* Overlay sombre */
+.category-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 40, 24, 0.5);
+    transition: var(--transition);
+}
+
+.category-card:hover .category-overlay {
+    background: rgba(13, 40, 24, 0.2);
+}
+
+/* Contenu (texte) de la carte catégorie */
+.category-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.category-icon {
+    font-size: 42px;
+    color: var(--gold);
+    filter: drop-shadow(0 4px 12px rgba(201, 168, 76, 0.4));
+}
+
+.category-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.category-link {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: var(--transition);
+}
+
+.category-card:hover .category-link {
+    letter-spacing: 5px;
+}
+
+/* ==============================================================
+   SECTIONS PRODUITS — En-têtes des sections
+   ============================================================== */
+.products-section {
+    padding: 70px 0;
+}
+
+/* Alternance de couleurs entre les sections */
+.women-section  { background: var(--body-bg); }
+.men-section    { background: #ede8de; }
+.unisex-section { background: var(--body-bg); }
+
+/* Badge de section (ex: "Women's Collection") */
+.section-badge {
+    display: inline-block;
+    background: var(--dark-green);
+    color: var(--gold);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 7px 20px;
+    margin-bottom: 16px;
+}
+
+.men-badge    { background: #1a2a3a; }
+.unisex-badge { background: #3a2a1a; }
+
+/* Grand titre de section */
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 300;
+    color: var(--dark-green);
+    margin-bottom: 20px;
+}
+
+/* Ligne décorative avec étoile */
+.section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.divider-line {
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(to right, transparent, var(--gold-dark));
+}
+
+.divider-line:last-child {
+    background: linear-gradient(to left, transparent, var(--gold-dark));
+}
+
+.divider-icon {
+    color: var(--gold);
+    font-size: 10px;
+}
+
+.section-subtitle {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* ==============================================================
+   CARTES PRODUITS — Chaque habit affiché en carte
+   ============================================================== */
+.product-card-demo {
+    background: var(--white);
+    border: 1px solid rgba(13, 40, 24, 0.08);
+    transition: var(--transition);
+    overflow: hidden;
+    position: relative;
+}
+
+.product-card-demo:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px var(--shadow);
+    border-color: rgba(201, 168, 76, 0.3);
+}
+
+/* Conteneur de l'image du produit */
+.demo-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 280px;
+}
+
+/* Placeholder (à remplacer par tes vraies photos) */
+.demo-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8dcc8, #c4b49a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: var(--dark-green);
+    opacity: 0.5;
+    transition: var(--transition);
+}
+
+.product-card-demo:hover .demo-img-placeholder {
+    transform: scale(1.05);
+    opacity: 0.7;
+}
+
+/* Badges (New, Hot, Sale) */
+.product-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.badge-new {
+    background: var(--dark-green);
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+}
+
+.badge-hot {
+    background: #8b2020;
+    color: #fff;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+}
+
+/* Boutons d'action (cœur + œil) qui apparaissent au survol */
+.product-actions {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: var(--transition);
+}
+
+.product-card-demo:hover .product-actions {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    background: var(--white);
+    border: 1px solid rgba(13, 40, 24, 0.15);
+    color: var(--dark-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 13px;
+}
+
+.action-btn:hover {
+    background: var(--dark-green);
+    color: var(--gold);
+}
+
+/* Infos du produit */
+.product-info {
+    padding: 16px;
+}
+
+.product-category-tag {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+}
+
+.product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark-green);
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+/* Prix du produit */
+.product-price {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.price-current {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark-green);
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.price-old {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.price-badge {
+    background: rgba(139, 32, 32, 0.1);
+    color: #8b2020;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    font-weight: 600;
+}
+
+/* Chips de tailles */
+.product-sizes {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.size-chip {
+    border: 1px solid rgba(13, 40, 24, 0.25);
+    color: var(--dark-green);
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.size-chip:hover {
+    background: var(--dark-green);
+    color: var(--gold);
+}
+
+/* Bouton Ajouter au panier */
+.btn-add-cart {
+    background: var(--dark-green);
+    color: var(--gold);
+    border: none;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px;
+    border-radius: 0;
+    transition: var(--transition);
+}
+
+.btn-add-cart:hover {
+    background: var(--gold);
+    color: var(--dark-green);
+}
+
+/* ==============================================================
+   BANNIÈRE PROMOTIONNELLE (entre les sections)
+   ============================================================== */
+.promo-banner {
+    background: var(--dark-green);
+    padding: 50px 0;
+    border-top: 1px solid rgba(201, 168, 76, 0.2);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.banner-icon {
+    font-size: 32px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.banner-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--white);
+    font-weight: 300;
+    margin: 0;
+}
+
+.banner-subtitle {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin: 0;
+}
+
+.btn-banner {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 0;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-banner:hover {
+    background: var(--gold);
+    color: var(--dark-green) !important;
+}
+
+/* ==============================================================
+   SECTION VALEURS (livraison, retours, etc.)
+   ============================================================== */
+.values-section {
+    background: var(--dark-green);
+    padding: 60px 0;
+}
+
+.value-card {
+    padding: 30px 20px;
+    border: 1px solid rgba(201, 168, 76, 0.1);
+    transition: var(--transition);
+}
+
+.value-card:hover {
+    border-color: rgba(201, 168, 76, 0.4);
+    background: rgba(201, 168, 76, 0.05);
+    transform: translateY(-4px);
+}
+
+.value-icon-wrap {
+    width: 60px;
+    height: 60px;
+    border: 1px solid rgba(201, 168, 76, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.value-icon {
+    font-size: 22px;
+    color: var(--gold);
+}
+
+.value-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 6px;
+}
+
+.value-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* ==============================================================
+   FOOTER — Pied de page
+   ============================================================== */
+.gk-footer {
+    background: var(--dark-green);
+    color: var(--white);
+    padding-top: 60px;
+    border-top: 2px solid rgba(201, 168, 76, 0.3);
+}
+
+
+/* Logo dans le footer */
+.footer-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.footer-logo-gk {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.footer-logo-text {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--gold-light);
+    font-weight: 300;
+}
+
+/* Texte de présentation */
+.footer-about {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+}
+
+/* Titre des colonnes du footer */
+.footer-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+}
+
+/* Liens du footer */
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+    padding-left: 6px;
+}
+
+.footer-links a i {
+    font-size: 8px;
+    opacity: 0.6;
+}
+
+/* Formulaire newsletter */
+.newsletter-form {
+    display: flex;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+}
+
+.newsletter-input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: none;
+    color: var(--white);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 12px 16px;
+    outline: none;
+}
+
+.newsletter-input::placeholder {
+    color: rgba(255,255,255,0.35);
+}
+
+.newsletter-input:focus {
+    background: rgba(255,255,255,0.08);
+}
+
+/* Réseaux sociaux */
+.social-links {
+    display: flex;
+    gap: 10px;
+}
+
+.social-link {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201, 168, 76, 0.1);
+}
+
+/* Icônes de paiement */
+.footer-small-title {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+}
+
+.payment-icon {
+    font-size: 28px;
+    color: rgba(255,255,255,0.4);
+    transition: var(--transition);
+}
+
+.payment-icon:hover { color: var(--gold); }
+
+/* Ligne de séparation */
+.footer-divider {
+    height: 1px;
+    background: rgba(201, 168, 76, 0.15);
+    margin: 40px 0 0;
+}
+
+/* Bas du footer */
+.footer-bottom {
+    padding: 20px 0;
+}
+
+.copyright {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.copyright strong { color: var(--gold); }
+
+.legal-links {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.legal-links a {
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.legal-links a:hover { color: var(--gold); }
+
+.separator {
+    color: rgba(255,255,255,0.2);
+    font-size: 10px;
+}
+
+/* ==============================================================
+   wishlist like
+   ============================================================== */
+.wishlist-btn.active i {
+    color: #e74c3c;
+}
+.wishlist-btn i {
+    transition: color 0.25s, transform 0.25s;
+}
+.wishlist-btn.active i {
+    animation: heartPop 0.3s ease;
+}
+@keyframes heartPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* ==============================================================
+   BOUTON RETOUR EN HAUT
+   ============================================================== */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 44px;
+    height: 44px;
+    background: var(--gold);
+    color: var(--dark-green);
+    border: none;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: var(--transition);
+    z-index: 999;
+}
+
+.back-to-top:hover {
+    background: var(--dark-green);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.back-to-top.visible {
+    display: flex;
+}
+
+/* ==============================================================
+   SECTION VIDE (quand il n'y a pas encore de produits)
+   ============================================================== */
+.empty-section {
+    color: var(--text-muted);
+    padding: 40px;
+}
+
+.empty-icon {
+    font-size: 60px;
+    color: var(--beige-dark);
+    display: block;
+    margin-bottom: 16px;
+}
+
+/* ==============================================================
+   RESPONSIVE — Adaptation aux petits écrans (mobile)
+   ============================================================== */
+@media (max-width: 768px) {
+
+    /* Logo plus petit sur mobile */
+    .logo-svg { width: 120px; height: 65px; }
+    .logo-text { font-size: 10px; letter-spacing: 4px; }
+
+    /* Carousel moins haut sur mobile */
+    .hero-slide { height: 420px; }
+    .hero-title { font-size: 42px; }
+
+    /* Catégories empilées sur mobile */
+    .category-card { height: 200px; }
+
+    /* Bannière en colonne sur mobile */
+    .banner-content { flex-direction: column; text-align: center; }
+
+    /* Footer légaux en colonne */
+    .legal-links { justify-content: center; margin-top: 10px; }
+
+    /* Bouton retour en haut sur mobile */
+    .back-to-top { bottom: 20px; right: 20px; }
+}
+

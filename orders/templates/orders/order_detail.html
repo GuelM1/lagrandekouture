@@ -1,0 +1,95 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}
+ Ordes #{{ order.id }} - Grande Kouture
+{% endblock %}
+
+{% block content %}
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Number of orders : {{ order.id }}</h1>
+
+        {% if order.status == 'pending' %}
+          <span class="badge bg-warning text-dark fs-6 px-3 py-2">Waiting payment</span>
+        {% elif order.status == 'paid' %}
+          <span class="badge bg-success fs-6 px-3 py-2">Paid</span>
+        {% elif order.status == 'shipped' %}
+          <span class="badge bg-info fs-6 px-3 py-2">Shipped</span>
+        {% elif order.status == 'delivered' %}
+          <span class="badge bg-primary fs-6 px-3 py-2">Delivered</span>
+        {% elif order.status == 'cancelled' %}
+          <span class="badge bg-danger fs-6 px-3 py-2">Calculated</span>
+        {% endif %}
+      </div>
+
+      <p class="text-muted mb-5">Passed at {{ order.created_at|date:'d/m/Y à H:i' }}</p>
+
+      <div class="row g-5">
+        <!-- Articles commandés -->
+        <div class="col-lg-7">
+          <div class="card shadow-sm p-4">
+            <h5 class="mb-4">Article command</h5>
+
+            {% for item in order.items.all %}
+              <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                <div>
+                  <p class="mb-0 fw-bold">{{ item.product_name }}</p>
+                  <small class="text-muted">
+                    Qt: {{ item.quantity }}
+                    {% if item.size %}
+                      — Size: {{ item.size }}
+                    {% endif %}— ${{ item.price_at_order }} / unit
+                  </small>
+                </div>
+                <span class="fw-bold">${{ item.subtotal }}</span>
+              </div>
+            {% endfor %}
+
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+              <span class="fs-5 fw-bold">Total</span>
+              <span class="fs-4 fw-bold" style="color: var(--gold);">${{ order.total_price }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Infos livraison + paiement -->
+        <div class="col-lg-5">
+          <div class="card shadow-sm p-4 mb-4">
+            <h5 class="mb-3"><i class="fas fa-truck me-2"></i>Delivered</h5>
+            <p class="mb-1">
+              <strong>{{ order.full_name }}</strong>
+            </p>
+            <p class="mb-1">{{ order.address }}</p>
+            <p class="mb-1">{{ order.city }}</p>
+            <p class="mb-0">{{ order.phone }}</p>
+          </div>
+
+          <div class="card shadow-sm p-4">
+            <h5 class="mb-3"><i class="fas fa-credit-card me-2"></i>Payment</h5>
+
+            {% if order.status == 'pending' %}
+              <p class="text-warning mb-3">This order isn't paid.</p>
+              <a href="{% url 'payments:process_payment' order.id %}" class="btn btn-success w-100"><i class="fas fa-lock me-2"></i> Proceed to payment</a>
+            {% elif payment %}
+              <p class="mb-1">
+                Method : <strong>{{ payment.get_method_display }}</strong>
+              </p>
+              <p class="mb-1">
+                Statut : <strong>{{ payment.get_status_display }}</strong>
+              </p>
+              <p class="mb-0">
+                Amount : <strong>${{ payment.amount }}</strong>
+              </p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="{% url 'orders:order_history' %}" class="btn btn-gk-outline"><i class="fas fa-arrow-left me-2"></i> Go back orders</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

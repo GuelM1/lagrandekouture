@@ -1,0 +1,82 @@
+<!--
+===============================================================
+FICHIER : lagrandekouture/templates/registration/login.html
+RÔLE : Page de connexion
+===============================================================
+-->
+{% extends 'store/base.html' %}
+{% block title %}Login — Grande Koture{% endblock %}
+{% block extra_css %}
+<style>
+.auth-page { min-height: 70vh; display: flex; align-items: center; padding: 60px 0; background: var(--body-bg); }
+.auth-box {
+    background: var(--white); border: 1px solid rgba(201,168,76,.2);
+    max-width: 460px; margin: 0 auto; padding: 48px 44px;
+}
+.auth-logo { text-align: center; margin-bottom: 32px; }
+.auth-logo-gk { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-style: italic; color: var(--gold); }
+.auth-logo-text { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--text-muted); display: block; }
+.auth-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--dark-green); text-align: center; margin-bottom: 28px; font-weight: 300; }
+.auth-label { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--dark-green); margin-bottom: 8px; }
+.auth-input {
+    width: 100%; border: 1px solid rgba(13,40,24,.2); background: var(--white);
+    padding: 13px 16px; font-family: 'Josefin Sans', sans-serif; font-size: 12px;
+    color: var(--dark-green); outline: none; transition: border-color .25s; margin-bottom: 18px;
+}
+.auth-input:focus { border-color: var(--gold); }
+.btn-auth {
+    width: 100%; background: var(--dark-green); color: var(--gold); border: 2px solid var(--dark-green);
+    font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; padding: 15px; cursor: pointer; transition: all .35s; margin-top: 6px;
+}
+.btn-auth:hover { background: var(--gold); color: var(--dark-green); border-color: var(--gold); }
+.auth-link { text-align: center; margin-top: 20px; font-size: 12px; color: var(--text-muted); }
+.auth-link a { color: var(--gold); text-decoration: none; letter-spacing: 1px; }
+.auth-link a:hover { text-decoration: underline; }
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+.auth-divider-line { flex: 1; height: 1px; background: rgba(13,40,24,.1); }
+.auth-divider-text { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+</style>
+{% endblock %}
+{% block content %}
+<div class="auth-page">
+    <div class="container">
+        <div class="auth-box" data-aos="fade-up">
+            <div class="auth-logo">
+                <span class="auth-logo-gk">GK</span>
+                <span class="auth-logo-text">Grande Koture</span>
+            </div>
+            <h2 class="auth-title">Welcome <em>Back</em></h2>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div style="background:rgba(139,32,32,.1);color:#8b2020;padding:10px 16px;font-size:11px;letter-spacing:1px;margin-bottom:16px">
+                <i class="fas fa-exclamation-circle me-2"></i>{{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                <label class="auth-label">Username</label>
+                <input type="text" name="username" class="auth-input" placeholder="your_username" required autofocus>
+                <label class="auth-label">Password</label>
+                <input type="password" name="password" class="auth-input" placeholder="••••••••" required>
+                <button type="submit" class="btn-auth"><i class="fas fa-sign-in-alt me-2"></i> Sign In</button>
+            </form>
+
+            <div class="auth-divider">
+                <span class="auth-divider-line"></span>
+                <span class="auth-divider-text">or</span>
+                <span class="auth-divider-line"></span>
+            </div>
+
+            <p class="auth-link">
+                Don't have an account?
+                <a href="{% url 'store:register' %}">Create one <i class="fas fa-arrow-right ms-1"></i></a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

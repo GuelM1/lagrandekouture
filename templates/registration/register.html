@@ -1,0 +1,90 @@
+<!--
+===============================================================
+FICHIER : lagrandekouture/templates/registration/register.html
+RÔLE : Formulaire de création de compte
+===============================================================
+-->
+{% extends 'store/base.html' %}
+{% block title %}Create Account — Grande Koture{% endblock %}
+{% block extra_css %}
+<style>
+.auth-page { min-height: 70vh; display: flex; align-items: center; padding: 60px 0; background: var(--body-bg); }
+.auth-box { background: var(--white); border: 1px solid rgba(201,168,76,.2); max-width: 520px; margin: 0 auto; padding: 48px 44px; }
+.auth-logo { text-align: center; margin-bottom: 32px; }
+.auth-logo-gk { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-style: italic; color: var(--gold); }
+.auth-logo-text { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--text-muted); display: block; }
+.auth-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--dark-green); text-align: center; margin-bottom: 28px; font-weight: 300; }
+.auth-label { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--dark-green); margin-bottom: 8px; }
+.auth-input {
+    width: 100%; border: 1px solid rgba(13,40,24,.2); background: var(--white);
+    padding: 13px 16px; font-family: 'Josefin Sans', sans-serif; font-size: 12px;
+    color: var(--dark-green); outline: none; transition: border-color .25s; margin-bottom: 16px;
+}
+.auth-input:focus { border-color: var(--gold); }
+.btn-auth {
+    width: 100%; background: var(--dark-green); color: var(--gold); border: 2px solid var(--dark-green);
+    font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; padding: 15px; cursor: pointer; transition: all .35s; margin-top: 6px;
+}
+.btn-auth:hover { background: var(--gold); color: var(--dark-green); border-color: var(--gold); }
+.auth-link { text-align: center; margin-top: 20px; font-size: 12px; color: var(--text-muted); }
+.auth-link a { color: var(--gold); text-decoration: none; }
+.auth-link a:hover { text-decoration: underline; }
+.field-hint { font-size: 10px; color: var(--text-muted); letter-spacing: .5px; margin-top: -10px; margin-bottom: 14px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="container">
+        <div class="auth-box" data-aos="fade-up">
+            <div class="auth-logo">
+                <span class="auth-logo-gk">GK</span>
+                <span class="auth-logo-text">Grande Koture</span>
+            </div>
+            <h2 class="auth-title">Join <em>Grande Koture</em></h2>
+
+            {% if form.errors %}
+            <div class="alert alert-danger">
+              {% for field in form %}
+                {% for error in field.errors %}
+                  <p class="mb-1">{{ error }}</p>
+                {% endfor %}
+              {% endfor %}
+            </div>
+          {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="row g-0">
+                    <div class="col-sm-6 pe-sm-2">
+                        <label class="auth-label">First Name</label>
+                        <input type="text" name="first_name" class="auth-input" placeholder="Jean">
+                    </div>
+                    <div class="col-sm-6 ps-sm-2">
+                        <label class="auth-label">Last Name</label>
+                        <input type="text" name="last_name" class="auth-input" placeholder="Dupont">
+                    </div>
+                </div>
+                <label class="auth-label">Username *</label>
+                <input type="text" name="username" class="auth-input" placeholder="jean_dupont" required>
+                <label class="auth-label">Email *</label>
+                <input type="email" name="email" class="auth-input" placeholder="jean@example.com" required>
+                <label class="auth-label">Password *</label>
+                <input type="password" name="password1" class="auth-input" placeholder="At least 8 characters" required>
+                <label class="auth-label">Confirm Password *</label>
+                <input type="password" name="password2" class="auth-input" placeholder="Repeat your password" required>
+
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-user-plus me-2"></i> Create My Account
+                </button>
+            </form>
+
+            <p class="auth-link" style="margin-top:20px">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign in <i class="fas fa-arrow-right ms-1"></i></a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

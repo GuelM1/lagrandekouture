@@ -1,0 +1,483 @@
+<!--
+===============================================================
+FICHIER : store/templates/store/shop.html
+RÔLE : La page boutique — affiche tous les produits avec :
+       - Sidebar filtres (gauche) : genre, catégorie, prix
+       - Grille de produits (droite)
+       - Tri et compteur de résultats
+===============================================================
+-->
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Shop — La Grande Koture{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ── PAGE SHOP ── */
+.shop-hero {
+    background: var(--dark-green);
+    padding: 50px 0 40px;
+    text-align: center;
+    border-bottom: 2px solid rgba(201,168,76,.25);
+}
+.shop-hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+.shop-hero-breadcrumb {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+}
+.shop-hero-breadcrumb a { color: var(--gold); text-decoration: none; }
+
+/* ── GENRE TABS ── */
+.gender-tabs {
+    background: #ede8de;
+    border-bottom: 1px solid rgba(13,40,24,.1);
+    padding: 0;
+}
+.gender-tabs .nav-link {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 16px 28px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    transition: all .3s;
+}
+.gender-tabs .nav-link:hover,
+.gender-tabs .nav-link.active {
+    color: var(--dark-green);
+    border-bottom-color: var(--gold);
+    background: transparent;
+}
+
+/* ── LAYOUT SHOP ── */
+.shop-layout { display: flex; gap: 32px; align-items: flex-start; }
+
+/* ── SIDEBAR FILTRES ── */
+.filters-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--white);
+    border: 1px solid rgba(13,40,24,.08);
+    padding: 28px;
+    position: sticky;
+    top: 80px;
+}
+.filter-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(201,168,76,.2);
+}
+.filter-group { margin-bottom: 28px; }
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: all .25s;
+}
+.filter-option:hover { color: var(--dark-green); }
+.filter-option input[type="radio"],
+.filter-option input[type="checkbox"] {
+    accent-color: var(--gold);
+    width: 15px; height: 15px;
+}
+/* Slider prix */
+.price-range-inputs { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.price-input {
+    width: 80px;
+    border: 1px solid rgba(13,40,24,.2);
+    background: transparent;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-family: 'Josefin Sans', sans-serif;
+    color: var(--dark-green);
+    outline: none;
+}
+.price-input:focus { border-color: var(--gold); }
+.btn-apply-filter {
+    width: 100%;
+    background: var(--dark-green);
+    color: var(--gold);
+    border: none;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 11px;
+    cursor: pointer;
+    transition: all .3s;
+    margin-top: 20px;
+}
+.btn-apply-filter:hover { background: var(--gold); color: var(--dark-green); }
+.btn-clear-filters {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .25s;
+}
+.btn-clear-filters:hover { color: #8b2020; }
+
+/* ── ZONE PRODUITS ── */
+.products-zone { flex: 1; min-width: 0; }
+.shop-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(13,40,24,.1);
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.results-count {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+.results-count strong { color: var(--dark-green); }
+.sort-select {
+    border: 1px solid rgba(13,40,24,.2);
+    background: var(--white);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    color: var(--dark-green);
+    cursor: pointer;
+    outline: none;
+}
+.sort-select:focus { border-color: var(--gold); }
+
+/* ── CARTES PRODUITS SHOP ── */
+.shop-product-card {
+    background: var(--white);
+    border: 1px solid rgba(13,40,24,.07);
+    overflow: hidden;
+    transition: all .35s cubic-bezier(.4,0,.2,1);
+    position: relative;
+}
+.shop-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 45px rgba(13,40,24,.12);
+    border-color: rgba(201,168,76,.3);
+}
+.card-img-wrap { position: relative; overflow: hidden; height: 300px; }
+.card-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px; color: var(--dark-green); opacity: .35;
+    transition: transform .5s ease;
+}
+.shop-product-card:hover .card-img-placeholder { transform: scale(1.06); opacity: .5; }
+.img-women  { background: linear-gradient(135deg,#ead8e4,#d4b8c4); }
+.img-men    { background: linear-gradient(135deg,#d0dce8,#b8c8d8); }
+.img-unisex { background: linear-gradient(135deg,#e0dcc8,#c8c4a8); }
+
+.card-badges { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 5px; }
+.badge-new  { background: var(--dark-green); color: var(--gold); font-size: 9px; letter-spacing: 2px; padding: 4px 10px; }
+.badge-sale { background: #8b2020; color: #fff; font-size: 9px; letter-spacing: 2px; padding: 4px 10px; }
+
+.card-hover-actions {
+    position: absolute; bottom: -50px; left: 0; right: 0;
+    background: var(--dark-green);
+    display: flex;
+    transition: bottom .35s ease;
+}
+.shop-product-card:hover .card-hover-actions { bottom: 0; }
+.hover-btn {
+    flex: 1; border: none; background: transparent;
+    color: rgba(255,255,255,.75);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 12px 6px; cursor: pointer; transition: all .25s;
+    border-right: 1px solid rgba(255,255,255,.1);
+    text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.hover-btn:last-child { border-right: none; }
+.hover-btn:hover { color: var(--gold); background: rgba(201,168,76,.08); }
+
+.card-body-info { padding: 16px; }
+.card-category-tag { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+.card-product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--dark-green); margin-bottom: 10px; line-height: 1.2;
+}
+.card-price { display: flex; align-items: center; gap: 8px; }
+.card-price-current { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--dark-green); }
+.card-price-old { font-size: 13px; color: var(--text-muted); text-decoration: line-through; }
+.card-discount { background: rgba(139,32,32,.1); color: #8b2020; font-size: 9px; padding: 2px 7px; }
+
+/* ── PAGINATION ── */
+.shop-pagination { margin-top: 40px; display: flex; justify-content: center; gap: 5px; }
+.page-btn {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(13,40,24,.2);
+    background: var(--white);
+    color: var(--dark-green);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .25s; text-decoration: none;
+}
+.page-btn:hover, .page-btn.active { background: var(--dark-green); color: var(--gold); border-color: var(--dark-green); }
+
+/* ── BARRE DE RECHERCHE SHOP ── */
+.search-bar-shop {
+    display: flex;
+    border: 1px solid rgba(13,40,24,.2);
+    margin-bottom: 20px;
+}
+.search-input-shop {
+    flex: 1; border: none; background: transparent;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px; letter-spacing: 1px;
+    padding: 11px 16px; color: var(--dark-green); outline: none;
+}
+.search-btn-shop {
+    background: var(--dark-green); border: none;
+    color: var(--gold); padding: 0 16px; cursor: pointer;
+    transition: all .25s;
+}
+.search-btn-shop:hover { background: var(--gold); color: var(--dark-green); }
+
+/* ── NO RESULTS ── */
+.no-results {
+    text-align: center; padding: 80px 20px;
+    color: var(--text-muted);
+}
+.no-results i { font-size: 60px; color: var(--beige-dark); display: block; margin-bottom: 20px; }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+    .shop-layout { flex-direction: column; }
+    .filters-sidebar { width: 100%; position: static; }
+}
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<!-- En-tête de la page boutique -->
+<div class="shop-hero">
+    <h1 class="shop-hero-title">Our <em>Collection</em></h1>
+    <p class="shop-hero-breadcrumb">
+        <a href="{% url 'store:home' %}">Home</a>
+        <span style="margin:0 10px;opacity:.4">—</span>
+        Shop
+        {% if selected_gender %}
+            <span style="margin:0 10px;opacity:.4">—</span>
+            <span style="color:var(--gold-light)">{{ selected_gender|capfirst }}</span>
+        {% endif %}
+    </p>
+</div>
+
+<!-- Onglets de genre (Women / Men / Unisex / All) -->
+<div class="gender-tabs">
+    <div class="container">
+        <nav class="nav">
+            <a class="nav-link {% if not selected_gender %}active{% endif %}"
+               href="{% url 'store:shop' %}">
+               <i class="fas fa-th me-1"></i> All
+            </a>
+            <a class="nav-link {% if selected_gender == 'women' %}active{% endif %}"
+               href="{% url 'store:shop' %}?gender=women">
+               <i class="fas fa-female me-1"></i> Women
+            </a>
+            <a class="nav-link {% if selected_gender == 'men' %}active{% endif %}"
+               href="{% url 'store:shop' %}?gender=men">
+               <i class="fas fa-male me-1"></i> Men
+            </a>
+            <a class="nav-link {% if selected_gender == 'unisex' %}active{% endif %}"
+               href="{% url 'store:shop' %}?gender=unisex">
+               <i class="fas fa-infinity me-1"></i> Unisex
+            </a>
+        </nav>
+    </div>
+</div>
+
+<!-- Corps principal : sidebar + grille produits -->
+<div class="container py-5">
+    <div class="shop-layout">
+
+        <!-- ════════════════════════════════
+             SIDEBAR FILTRES (colonne gauche)
+             ════════════════════════════════ -->
+        <aside class="filters-sidebar">
+            <form method="GET" action="{% url 'store:shop' %}" id="filterForm">
+
+                {% if selected_gender %}
+                <input type="hidden" name="gender" value="{{ selected_gender }}">
+                {% endif %}
+
+                <!-- Barre de recherche -->
+                <div class="search-bar-shop">
+                    <input type="text" name="q" value="{{ search }}"
+                           placeholder="Search..." class="search-input-shop">
+                    <button type="submit" class="search-btn-shop">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <!-- Filtre par catégorie -->
+                <div class="filter-group">
+                    <div class="filter-title"><i class="fas fa-tag me-2"></i>Category</div>
+                    <label class="filter-option">
+                        <input type="radio" name="category" value=""
+                               {% if not selected_cat %}checked{% endif %}> All categories
+                    </label>
+                    {% for cat in categories %}
+                    <label class="filter-option">
+                        <input type="radio" name="category" value="{{ cat.id }}"
+                               {% if selected_cat == cat.id|stringformat:"s" %}checked{% endif %}>
+                        {{ cat.name }}
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <!-- Filtre par prix -->
+                <div class="filter-group">
+                    <div class="filter-title"><i class="fas fa-dollar-sign me-2"></i>Price Range</div>
+                    <div class="price-range-inputs">
+                        <input type="number" name="price_min" class="price-input"
+                               placeholder="Min" value="{{ price_min }}" min="0">
+                        <span style="color:var(--text-muted);font-size:12px">—</span>
+                        <input type="number" name="price_max" class="price-input"
+                               placeholder="Max" value="{{ price_max }}" min="0">
+                    </div>
+                </div>
+
+                <!-- Filtre Nouveautés -->
+                <div class="filter-group">
+                    <div class="filter-title"><i class="fas fa-star me-2"></i>Filter</div>
+                    <label class="filter-option">
+                        <input type="checkbox" name="new_only" {% if request.GET.new_only %}checked{% endif %}>
+                        New arrivals only
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-apply-filter">
+                    <i class="fas fa-filter me-2"></i> Apply Filters
+                </button>
+                <a href="{% url 'store:shop' %}" class="btn-clear-filters">
+                    <i class="fas fa-times me-1"></i> Clear all filters
+                </a>
+            </form>
+        </aside>
+
+        <!-- ════════════════════════════════
+             ZONE PRODUITS (colonne droite)
+             ════════════════════════════════ -->
+        <div class="products-zone">
+            <!-- Grille de produits -->
+            {% if products %}
+            <div class="row g-3">
+                {% for product in products %}
+                <div class="col-lg-4 col-md-6 col-sm-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+                    <div class="shop-product-card">
+
+                        <!-- Image du produit -->
+                        <div class="card-img-wrap">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                                     style="width:100%;height:100%;object-fit:cover">
+                            {% else %}
+                                <div class="card-img-placeholder img-{{ product.category.gender }}">
+                                    {% if product.category.gender == 'women' %}<i class="fas fa-tshirt"></i>
+                                    {% elif product.category.gender == 'men' %}<i class="fas fa-user-tie"></i>
+                                    {% else %}<i class="fas fa-infinity"></i>{% endif %}
+                                </div>
+                            {% endif %}
+
+                            <!-- Badges -->
+                            <div class="card-badges">
+                                {% if product.is_new %}<span class="badge-new">New</span>{% endif %}
+                                {% if product.discount_percent %}
+                                    <span class="badge-sale">-{{ product.discount_percent }}%</span>
+                                {% endif %}
+                            </div>
+
+                            <!-- Actions au survol -->
+                            <div class="card-hover-actions">
+                                <a href="{% url 'store:product_detail' product.slug %}" class="hover-btn">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                                
+                                <button type="button"
+                                        class="hover-btn add-to-cart-btn"
+                                        style="flex:1"
+                                        data-product-id="{{ product.id }}"
+                                        data-add-url="{% url 'cart:add_to_cart' product.id %}">
+                                    <i class="fas fa-shopping-bag"></i> Add to bag
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Infos produit -->
+                        <div class="card-body-info">
+                            <p class="card-category-tag">{{ product.category.name }}</p>
+                            <h5 class="card-product-name">{{ product.name }}</h5>
+                            <div class="card-price">
+                                <span class="card-price-current">${{ product.price }}</span>
+                                {% if product.old_price %}
+                                    <span class="card-price-old">${{ product.old_price }}</span>
+                                    <span class="card-discount">-{{ product.discount_percent }}%</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% else %}
+            <div class="no-results">
+                <i class="fas fa-search"></i>
+                <h4 style="font-family:'Cormorant Garamond',serif;color:var(--dark-green)">No products found</h4>
+                <p>Try adjusting your filters or <a href="{% url 'store:shop' %}" style="color:var(--gold)">view all products</a>.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function applySort(value) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('sort', value);
+    window.location.href = url.toString();
+}
+</script>
+{% endblock %}
